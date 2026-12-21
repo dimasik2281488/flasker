@@ -1,14 +1,36 @@
 {% extends 'base.html' %}
 {% block title %}Главная — Flask-блог{% endblock %}
 {% block content %}
-<div class="heading"><h1>Записи блога</h1><a class="button" href="{{ url_for('create') }}">Новая запись</a></div>
-<p>Количество постов: <strong>{{ post_count }}</strong></p>
+<div class="heading"><h1>Записи блога</h1>{% if g.user %}<a class="button" href="{{ url_for('create') }}">Новая запись</a>{% endif %}</div>
+<form class="toolbar" method="get" action="{{ url_for('index') }}">
+  <input type="search" name="q" placeholder="Поиск по заголовку..." value="{{ q }}">
+  <select name="sort" aria-label="Сортировка">
+    <option value="new" {% if sort == 'new' %}selected{% endif %}>Сначала новые</option>
+    <option value="old" {% if sort == 'old' %}selected{% endif %}>Сначала старые</option>
+  </select>
+  <button type="submit">Найти</button>
+  {% if q %}<a href="{{ url_for('index') }}">Сбросить</a>{% endif %}
+</form>
 {% for post in posts %}
   <article class="post">
-    <h2>{{ post.title }}</h2><small>{{ post.created }}</small>
-    <p>{{ post.body }}</p>
-    <a href="{{ url_for('update', post_id=post.id) }}">Изменить</a>
-    <form class="inline" action="{{ url_for('delete', post_id=post.id) }}" method="post"><button class="delete">Удалить</button></form>
+    <h2>{{ post.title }}</h2>
+    <small class="muted">{{ post.author or 'Автор не указан' }} · {{ post.created }}</small>
+    <p class="post-body">{{ post.body }}</p>
+    {% if post.tags %}<div class="tags">{% for tag in post.tags.split(',') %}<span class="tag">#{{ tag.strip() }}</span>{% endfor %}</div>{% endif %}
+    <div class="post-actions">
+      {% if g.user %}
+        <form method="post" action="{{ url_for('like', post_id=post.id) }}">
+          <button class="like-button {% if post.liked %}liked{% endif %}" type="submit">♥ {{ post.likes_count }}</button>
+        </form>
+        {% if post.author_id == g.user.id %}
+          <a href="{{ url_for('update', post_id=post.id) }}">Изменить</a>
+          <form method="post" action="{{ url_for('delete', post_id=post.id) }}" onsubmit="return confirm('Удалить эту запись?')">
+            <button class="text-button danger" type="submit">Удалить</button>
+          </form>
+        {% endif %}
+      {% else %}<span class="muted">♥ {{ post.likes_count }} · <a href="{{ url_for('login') }}">Войдите, чтобы поставить лайк</a></span>{% endif %}
+      {% if post.author %}<a href="{{ url_for('profile', username=post.author) }}">Профиль автора</a>{% endif %}
+    </div>
   </article>
-{% else %}<p>Пока нет записей. Создай первую!</p>{% endfor %}
+{% else %}<p class="empty">Записей не найдено.</p>{% endfor %}
 {% endblock %}
