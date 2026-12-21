@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Редактировать запись{% endblock %}
+{% block content %}
+<h1>Редактировать запись</h1>
+<form method="post" class="post-form">
+  <label for="title">Заголовок</label>
+  <input name="title" id="title" required value="{{ request.form.get('title', post.title) }}">
+  <label for="body">Текст</label>
+  <textarea name="body" id="body" required>{{ request.form.get('body', post.body) }}</textarea>
+  <button type="submit">Сохранить изменения</button>
+</form>
+{% endblock %}

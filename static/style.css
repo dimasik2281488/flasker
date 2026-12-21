@@ -1,0 +1,15 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px Arial, sans-serif; background: #f2f4f8; color: #202636; }
+nav { padding: 18px max(5%, calc((100% - 900px)/2)); background: #202b45; color: white; display:flex; justify-content:space-between; }
+nav a { color:white; text-decoration:none; } .brand { font-size:21px; font-weight:bold; }
+main { max-width:900px; margin:35px auto; padding:0 20px; }
+.heading { display:flex; justify-content:space-between; align-items:center; }
+.post, .post-form { background:white; padding:22px; border-radius:10px; margin:18px 0; }
+label { display:block; margin:14px 0 7px; font-weight:bold; }
+input, textarea { width:100%; padding:12px; border:1px solid #cbd2df; border-radius:6px; font:inherit; }
+textarea { min-height:130px; }
+button, .button { display:inline-block; margin-top:15px; padding:10px 16px; border:0; border-radius:6px; background:#425bd5; color:white; text-decoration:none; cursor:pointer; }
+.inline { display:inline; } .delete { background:transparent; color:#b42318; }
+.flash { padding:12px; margin:12px 0; border-radius:6px; }
+.flash.error { background:#fee4e2; color:#b42318; border:1px solid #f7aaa4; }
+.flash.success { background:#dcfae6; color:#067647; border:1px solid #9de5b5; }

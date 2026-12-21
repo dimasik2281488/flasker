@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Главная — Flask-блог{% endblock %}
+{% block content %}
+<div class="heading"><h1>Записи блога</h1><a class="button" href="{{ url_for('create') }}">Новая запись</a></div>
+<p>Количество постов: <strong>{{ post_count }}</strong></p>
+{% for post in posts %}
+  <article class="post">
+    <h2>{{ post.title }}</h2><small>{{ post.created }}</small>
+    <p>{{ post.body }}</p>
+    <a href="{{ url_for('update', post_id=post.id) }}">Изменить</a>
+    <form class="inline" action="{{ url_for('delete', post_id=post.id) }}" method="post"><button class="delete">Удалить</button></form>
+  </article>
+{% else %}<p>Пока нет записей. Создай первую!</p>{% endfor %}
+{% endblock %}
