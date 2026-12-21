@@ -7,6 +7,9 @@
   <input name="title" id="title" required placeholder="Заголовок поста" value="{{ request.form.get('title', '') }}">
   <label for="body">Текст</label>
   <textarea name="body" id="body" required placeholder="Текст записи...">{{ request.form.get('body', '') }}</textarea>
+  <label for="tags">Теги</label>
+  <input name="tags" id="tags" placeholder="python, flask" value="{{ request.form.get('tags', '') }}">
+  <small class="muted">Перечисляй теги через запятую.</small>
   <button type="submit">Сохранить</button>
 </form>
 {% endblock %}
